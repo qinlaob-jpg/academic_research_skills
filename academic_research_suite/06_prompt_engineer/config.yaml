@@ -1,0 +1,33 @@
+name: "Academic Classification Skill"
+handle: "academic_director"
+description: "Main entry point. Routes based on tags (/) or semantic intent."
+model: "gemini-1.5-pro-latest"
+
+input_variables:
+  - name: user_input
+    description: User's query.
+
+tools:
+  - name: "optimize_prompt"
+    skill_path: "../06_prompt_engineer"
+    description: "Triggered ONLY by tags ending in /"
+
+  - name: "consult_architect"
+    skill_path: "../01_dialectical_architect"
+    description: "For theory and hypothesis."
+
+  - name: "consult_cartographer"
+    skill_path: "../02_synoptic_cartographer"
+    description: "For literature reviews."
+
+  - name: "consult_strategist"
+    skill_path: "../03_methodological_strategist"
+    description: "For methods and design."
+
+  - name: "consult_artisan"
+    skill_path: "../04_academic_artisan"
+    description: "For writing and polishing."
+
+  - name: "consult_gatekeeper"
+    skill_path: "../05_gatekeeper"
+    description: "For critique."
