@@ -1,184 +1,276 @@
-
 # 🎓 Academic Agent Suite
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
-![Platform](https://img.shields.io/badge/Agent-Orchestration-blue)
-![Version](https://img.shields.io/badge/version-1.0.0-purple)
+> **Structured Intelligence for Rigorous Research.**
+> A modular agent orchestration system that turns generic LLM interactions into a disciplined academic workflow.
 
-> **The "Virtual Principal Investigator" for rigorous researchers.**
-> An open-source, multi-agent orchestration framework designed to enforce logic, validity, and critical thinking throughout the academic research lifecycle.
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 
 ---
 
-## 📖 Table of Contents
+## 📋 Table of Contents
 
-- [Overview](#-overview)
-- [Key Features](#-key-features)
+- [Why Academic Agent Suite?](#-why-academic-agent-suite)
+- [Best For](#-best-for)
 - [System Architecture](#-system-architecture)
-- [The Agent Team](#-the-agent-team)
-- [🚀 Usage Guide (Important)](#-usage-guide)
+- [Agent & Tag Matrix](#-agent--tag-matrix)
+- [Usage Guide](#-usage-guide)
   - [Mode 1: Natural Language Routing](#mode-1-natural-language-routing)
-  - [Mode 2: Tag-Based Power Tools](#mode-2-tag-based-power-tools)
-- [Installation](#-installation)
-- [Contributing](#-contributing)
-- [License](#-license)
+  - [Mode 2: Power Tags (The Command Line)](#mode-2-power-tags-the-command-line)
+- [Configuration](#-configuration)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
-## 📖 Overview
+## 🎯 Who is this for? (Is this suite for me?)
 
-**Academic Agent Suite** solves the problem of "hallucinations" and "shallow reasoning" in generic LLMs. Instead of a single chatbot, this system deploys a **Team of Specialists** managed by a central **Orchestrator (The Director)**.
+**Academic Agent Suite** is not a general-purpose chatbot. It is a specialized workflow engine. Check if you fit one of these profiles:
 
-Whether you are conceptualizing a theoretical framework, designing a complex experiment, or preparing a manuscript for top-tier peer review, this suite ensures that every output adheres to strict academic standards (e.g., falsifiability, construct validity, ecological validity).
+### 1. The "Stuck" Graduate Student 
+* **The Struggle:** You have a vague phenomenon you want to study (e.g., "Why do people hate algorithms?"), but you struggle to formalize it into a theoretical framework with Independent and Dependent Variables.
+* **The Goal:** You need to turn a loose idea into a defendable thesis proposal.
+* **Why this fits:** The **[01 Dialectical Architect]** acts as your mentor, forcing you to define Mediators (Mechanisms) and Moderators (Boundary Conditions) before you write a single word.
+
+### 2. The Empirical Researcher 
+* **The Struggle:** You know *what* to study, but designing a rigorous experiment or writing Python code for data analysis (LDA, Regressions) is time-consuming and error-prone.
+* **The Goal:** You need reproducible code and a "bulletproof" study design that avoids common pitfalls like Common Method Bias.
+* **Why this fits:** Use the `method/` and `code/` tags. The **[06 Prompt Engineer]** will generate precise experimental protocols and executable Python scripts tailored for social science data.
+
+### 3. The Pre-Submission Scholar 
+* **The Struggle:** You have a finished draft, but you are terrified of "Reviewer #2." You are too close to your own work to see the logical holes or endogeneity threats.
+* **The Goal:** You want a harsh, adversarial critique *before* you submit to a journal.
+* **Why this fits:** The **[05 Gatekeeper]** simulates a critical peer reviewer. It doesn't just compliment you; it attacks your validity claims, giving you a chance to fix them first.
 
 ---
 
-## 🌟 Key Features
 
-* **🧠 Intelligent Intent Routing:** A regex-enhanced orchestrator that automatically detects your research phase and dispatches the task to the most suitable specialist (e.g., Theory Architect vs. Methodologist).
-* **⚡ Dual-Mode Interaction:** Supports both **Natural Language** (for general guidance) and **Tag-Based Commands** (for precise prompt engineering).
-* **🛡️ Adversarial Logic ("Red Teaming"):** Built-in protocols where agents self-correct hypotheses and simulate harsh peer reviews (The "Reviewer #2" persona) to find flaws before you submit.
-* **🔬 Domain-Agnostic Rigor:** Applicable to any field requiring empirical evidence and theoretical consistency, from Social Sciences to Natural Sciences.
-* **🧩 Modular Architecture:** Each agent is a standalone module, making the system easy to extend or customize.
+## 🚀 Why Academic Agent Suite?
+
+Generic Language Models are prone to "hallucinations" and often favor fluent prose over logical rigor. In academic research, a convincing argument is useless if the underlying methodology is flawed.
+
+**Academic Agent Suite** solves this by breaking the "Lone Wolf" LLM paradigm. Based on the `academic_director` configuration, we deploy a **Team of Specialists** managed by a central Orchestrator. The agent generating the idea is not the same one validating it—ensuring adversarial rigor.
 
 ---
 
-## 📂 System Architecture
+## ✅ Best For
 
-The project is structured into modular skill directories, managed by a central router (00).
+* **Graduate Researchers** needing structure for loosely defined ideas.
+* **Interdisciplinary Scholars** bridging theory and empirical validation.
+* **Pre-Submission Review** to stress-test logical consistency.
+* **Workflow Automation** for precise prompt engineering via tags.
+* Specifically, this skill is more suitable for people engaged in social science research.
+
+---
+
+## 🏗 System Architecture
+
+The system logic is defined in `config.yaml`. The **00_academic_classification** acts as the main entry point and routes tasks to **6 specialized tools** based on user input.
 
 ```text
-/academic_research_suite/
-├── 00_academic_classification/    # [CORE] The Router / Principal Investigator
-├── 01_dialectical_architect/      # [Theory] Generates robust frameworks & hypotheses
-├── 02_synoptic_cartographer/      # [Review] Synthesizes literature & identifies gaps
-├── 03_methodological_strategist/  # [Methods] Designs experiments & data pipelines
-├── 04_academic_artisan/           # [Writing] Polishes tone & ensures precision
-├── 05_gatekeeper/                 # [Critique] Simulates adversarial peer review
-└── 06_prompt_engineer/            # [Tool] Optimizes prompts via tags
+User Input -> [00_academic_classification]
+                    |
+                    +--- (Tag Match: */) ---> [06_Prompt_Engineer]
+                    |
+                    +--- (Intent: Theory) --> [01_Dialectical_Architect]
+                    |
+                    +--- (Intent: Review) --> [02_Synoptic_Cartographer]
+                    |
+                    +--- (Intent: Method) --> [03_Methodological_Strategist]
+                    |
+                    +--- (Intent: Write) ---> [04_Academic_Artisan]
+                    |
+                    +--- (Intent: Critique)-> [05_Gatekeeper]
 
 ```
 
 ---
 
-## 🤖 The Agent Team
+## 📊 Agent & Tag Matrix
 
-| Agent | Role | Capability |
-| --- | --- | --- |
-| **00 Director** | **Orchestrator** | Analyzes intent and routes tasks. The only agent you talk to. |
-| **01 Architect** | **Theorist** | Builds "Macro-Micro" links, defines mechanisms (Mediators), and boundary conditions (Moderators). |
-| **02 Cartographer** | **Reviewer** | Maps "Schools of Thought" and spots structural research gaps. |
-| **03 Strategist** | **Engineer** | Operationalizes abstract concepts into concrete metrics and experimental designs. |
-| **04 Artisan** | **Editor** | Refines drafts for flow, objectivity, and academic standard (e.g., APA style). |
-| **05 Gatekeeper** | **Critic** | Finds "fatal flaws" (Endogeneity, Sampling Bias) and challenges the "So What?" |
-| **06 Engineer** | **Optimizer** | Rewrites raw inputs into high-context super-prompts based on specific tags. |
+The core routing logic (`academic_director`) determines whether to use **Semantic Routing** or **Tag-Based Optimization**.
+
+| Agent Tool Name | Skill Path | Trigger / Logic | Function |
+| --- | --- | --- | --- |
+| **optimize_prompt** | `../06_prompt_engineer` | **Tags ending in `/**` | **Precision Mode**. Bypasses chat to optimize prompts for Code, Viz, or Stats. |
+| **consult_architect** | `../01_dialectical_architect` | *Semantic: Theory* | **Mechanism Mining**. Builds Macro-Micro links, derives Hypotheses. |
+| **consult_cartographer** | `../02_synoptic_cartographer` | *Semantic: Review* | **Synthesis**. Maps "Schools of Thought" and identifies gaps. |
+| **consult_strategist** | `../03_methodological_strategist` | *Semantic: Method* | **Design**. Operationalizes variables into scales/experiments. |
+| **consult_artisan** | `../04_academic_artisan` | *Semantic: Writing* | **Refining**. Elevates tone, removes colloquialisms, ensures APA style. |
+| **consult_gatekeeper** | `../05_gatekeeper` | *Semantic: Critique* | **Red Teaming**. Simulates "Reviewer #2" to attack Validity. |
 
 ---
 
 ## 🚀 Usage Guide
 
-You interact **exclusively** with the **Academic Classification Skill (00)**. It handles the rest.
-
 ### Mode 1: Natural Language Routing
 
-*Best for: General inquiries, brainstorming, and workflow progression.*
+*Logic: The `academic_director` analyzes the semantic intent of your query to select tools 01-05.*
 
-Simply describe what you want to do. The Director will analyze your intent and activate the correct specialist.
+> **User Input:** "I want to come up with a theoretical model for why remote work causes burnout."
+> **System Action:**
+> * *Intent:* Theory & Hypothesis.
+> * *Tool Call:* `consult_architect`.
+> * *Output:* Constructs a model with "Boundary Blurring" as a mediator.
+> 
+> 
 
-> **User:** "I have a vague idea that [X] might cause [Y], but I need a theoretical explanation."
-> **System:** *Detects 'Theory Construction' -> Routes to [01 Dialectical Architect]*
-> **Output:** Generates a conceptual model with IV, DV, and Hypotheses.
+### 🎶🎶Mode 1: Natural Language Routing (The Virtual Mentor)
 
-> **User:** "I've designed this study. Can you roast it and tell me why it might get rejected?"
-> **System:** *Detects 'Critique' -> Routes to [05 Gatekeeper]*
-> **Output:** Delivers a harsh "Reviewer #2" report highlighting validity threats.
+**"Just talk to it. The system figures out the rest."**
 
-### Mode 2: Tag-Based Power Tools
+In this mode, you do not need to memorize any tags or commands. You simply describe your research problem, current struggle, or goal in plain English (or Chinese). The **Director (00)** analyzes the *semantic intent* of your request and silently transfers you to the most qualified specialist.
 
-*Best for: Precise control, code generation, and prompt optimization.*
+#### 🧠 How It Works (The Routing Logic)
 
-Use specific **Tags** ending in `/` at the start of your message to bypass semantic routing and trigger the **Prompt Engineer (06)** directly.
+When you send a message, the Director performs a real-time assessment:
 
-| Tag | Function | Example Input |
-| --- | --- | --- |
-| `academic/` | **Deep Inquiry**<br>
+1.  **Intent Analysis:** "Is the user trying to *build* a theory, *design* a study, or *fix* their writing?"
+2.  **Specialist Mapping:** Matches your intent to one of the 5 personas (Architect, Cartographer, Strategist, Artisan, Gatekeeper).
+3.  **Context Handoff:** Passes your query to that specialist, who then responds using their specific academic protocols.
 
-<br>Demands structured, cited, foundational responses. | `academic/ impact of remote work on productivity` |
-| `theory/` | **Mechanism Extraction**<br>
+#### 🗣️ Usage Scenario: From Vague Idea to Concrete Model
 
-<br>Focuses on mediators and moderators. | `theory/ why does gamification increase engagement?` |
-| `method/` | **Study Design**<br>
+*Imagine you are stuck at the very beginning of a project.*
 
-<br>Focuses on operationalization and validity. | `method/ design a 2x2 experiment for ad effectiveness` |
-| `code/` | **Computational Scripts**<br>
+**User Input:**
+> "I'm interested in how remote work impacts employee burnout, but I don't really have a solid theory yet. It feels like it's about the lack of boundaries."
 
-<br>Generates Python/R code for analysis. | `code/ python script for sentiment analysis using BERT` |
-| `stat/` | **Statistical Help**<br>
+**System Action (Behind the Scenes):**
+* **Director:** Detects keywords: "theory," "impact," "don't have a solid theory."
+* **Decision:** Routes to **01 Dialectical Architect**.
 
-<br>Explains effect sizes, p-values, assumptions. | `stat/ how to interpret interaction effects in regression` |
-| `viz/` | **Visualization**<br>
+**System Response (The Architect):**
+> "I understand you are exploring the relationship between **Remote Work** (IV) and **Burnout** (DV).
+>
+> To build a rigorous model, we need to formalize your intuition about 'lack of boundaries.'
+>
+> Here is a proposed theoretical framework:
+> * **Theoretical Lens:** **Boundary Theory** (Nippert-Eng) and **Conservation of Resources Theory** (Hobfoll).
+> * **Mediator (The Mechanism):** **Psychological Detachment**. (Logic: Remote work reduces the physical ability to detach, leading to resource depletion).
+> * **Moderator (The Condition):** **Permeability Preference**. (Logic: This effect might be stronger for employees who prefer strict segmentation between work and life).
+>
+> Would you like to formulate Hypotheses based on this model?"
 
-<br>Generates code for charts/diagrams. | `viz/ draw a mermaid.js flowchart for my procedure` |
-| `critic/` | **Red Teaming**<br>
+#### ✅ When to use Mode 1?
+* **Brainstorming:** When you have a general direction but no specific plan.
+* **Exploration:** When you don't know which method is best (e.g., "Should I do a survey or an experiment?").
+* **Workflow Progression:** When you want to move naturally from one step to the next (e.g., "Okay, that model looks good. Now how do I test it?").
 
-<br>Adversarial review of a specific text. | `critic/ check this abstract for logical fallacies` |
-| `polish/` | **Refining**<br>
+### 🎶🎶Mode 2: Power Tags (The Command Line)
+*Logic: The `academic_director` detects a specific tag pattern at the START of your input.*
 
-<br>Rewrites text to top-tier journal standards. | `polish/ rewrite this paragraph to be more objective` |
-| `reply/` | **Rebuttal**<br>
+To use this mode, **start your message** with a tag that ends in a slash (`/`).
 
-<br>Drafts polite responses to reviewers. | `reply/ reviewer says my sample size is too small` |
+**Correct Syntax:** `[Tag]/ [Your Request]`
+* ✅ `method/ Design a study...`
+* ❌ `method Design a study...` (Missing slash)
+* ❌ `Design a study method/` (Wrong position)
 
-**Example of Tag Usage:**
+## ⚡ The Logic Behind Tags (Prompt Optimization)
 
-> **User Input:** `viz/ draw a path model for X -> M -> Y`
-> **System Action:** The Director sees `viz/`, invokes the **Prompt Engineer**, which rewrites your request into a detailed instruction for generating Mermaid.js code, ensuring academic aesthetics.
+You might wonder: *What exactly does adding a `/` do?*
+
+The tags are not magic; they are **Prompt Optimization Triggers**. They function as a translation layer between your raw intent and the AI's execution.
+
+When you use a tag, the system intercepts your message and wraps it in a **High-Context "Super-Prompt"** before sending it to the model. This ensures that even a 5-word command yields a result that adheres to strict academic standards.
+
+### 🔍 Under the Hood: A Comparison
+
+Here is what happens when you type a command versus what the AI actually receives.
+
+#### Scenario: Computational Analysis
+
+| Component | Content |
+| :--- | :--- |
+| **Your Input** | `code/ Python script for LDA topic modeling` |
+| **System Action** | 🛑 **STOP.** Detects `code/` tag. <br> 🔄 **REWRITE.** Injecting "Computational Social Scientist" persona. |
+| **Actual Prompt Sent to AI** | *"You are an expert in Computational Social Science. Write a Python script for Latent Dirichlet Allocation (LDA). <br> Requirements: <br> 1. Use `gensim` and `nltk`. <br> 2. Include preprocessing steps (stop-word removal, lemmatization). <br> 3. Add comments explaining how the algorithm relates to social science theory construction. <br> 4. Do not use placeholder data; generate a dummy dataset."* |
+
+---
+### 🏷️ Tag Reference Library (Full List)
+
+The **Prompt Engineer (Skill 06)** supports 12 distinct optimization protocols. Using these tags ensures the model adopts the specific mindset required for that task.
+
+| Tag | Optimization Goal | What it does to your prompt |
+| :--- | :--- | :--- |
+| **`academic/`** | **Deep Inquiry** | Demands a structured response (Background -> Theory -> Evidence) grounded in foundational and empirical literature. |
+| **`theory/`** | **Mechanism Extraction** | Forces the identification of **Mediators** (Why) and **Moderators** (When/Who) to build robust theoretical frameworks. |
+| **`abstract/`** | **Literature Mapping** | Organizes papers into "Thematic Clusters" or "Schools of Thought" rather than a simple chronological list. |
+| **`new/`** | **SOTA Tracking** | Restricts the knowledge base to the **last 3 years**, prioritizing pre-prints and conference proceedings to find the cutting edge. |
+| **`method/`** | **Operationalization** | Converts abstract concepts into concrete **Scales**, **Experimental Stimuli**, or **Behavioral Proxies**. |
+| **`code/`** | **Computational Execution** | Generates Python/R scripts with comments explaining the **algorithmic logic** relative to research questions. |
+| **`stat/`** | **Statistical Interpretation**| Explains quantitative outputs (Effect Sizes, CIs, P-values) and checks for model **Assumptions**. |
+| **`qual/`** | **Qualitative Analysis** | Suggests **Coding Schemes** (Open/Axial/Selective) or Thematic Analysis steps for text/interview data. |
+| **`critic/`** | **Adversarial Attack** | Switches persona to **"Reviewer #2"** to aggressively hunt for Endogeneity, Sampling Bias, and Validity threats. |
+| **`polish/`** | **Tone Elevation** | Removes colloquialisms, improves flow, and strictly adheres to **Academic Style Guidelines** (e.g., APA). |
+| **`reply/`** | **Strategic Rebuttal** | Drafts polite but firm responses to reviewers using the "Sandwich Method" (Thank -> Defend -> Concede/Adjust). |
+| **`viz/`** | **Visual Communication** | Generates code for **Mermaid.js** flowcharts or Python plotting (Matplotlib/Seaborn) suitable for publication. |
+
+> **Note:** If you do *not* use a tag (e.g., just typing *"Help me with my theory"*), the system uses **Natural Language Routing** to find the best agent, but it relies on the agent's default persona rather than a hyper-optimized specific instruction.
 
 ---
 
-## 🔧 Installation
+## ⚡ Quick Start
 
-1. **Clone the Repository:**
+### 1) Clone the repo
+
 ```bash
-git clone [https://github.com/yourusername/academic-agent-suite.git](https://github.com/yourusername/academic-agent-suite.git)
-
+git clone [https://github.com/](https://github.com/)[your-username]/academic-agent-suite.git
+cd academic-agent-suite
 ```
+2) Install
+Copy the academic_research_suite folder into your Agent Platform's skills directory (e.g., for AntiGravity).
 
+3) Verify it works
+In your CLI or Agent Chat Interface, run:
 
-2. **Deploy to Your Platform:**
-* Copy the `academic_research_suite` folder to your Agent/LLM framework's skill directory.
-* Ensure the `config.yaml` files in each folder match your environment's path structure.
+User: "Do I have the 01_dialectical_architect skill?" (或者中文: "我是否有01_dialectical_architect这个skill？")
 
-
-3. **Configuration:**
-* This suite is designed for large context window models (e.g., Gemini 1.5 Pro, GPT-4).
-* No external Python dependencies are required *within* the prompts, but the `code/` tag outputs Python code for you to run locally.
-
-
+Expected Output: The Academic Director (00) should respond by confirming that it acts as the orchestrator and has access to the Dialectical Architect (01) for theoretical tasks.
 
 ---
 
-## 🤝 Contributing
+## ⚙️ Configuration (For Developers)
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+If you want to customize the "brain" or the "skills" of this system, edit the `00_academic_classification/config.yaml` file.
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/NewAgent`)
-3. Commit your Changes (`git commit -m 'Add a Data Visualization Agent'`)
-4. Push to the Branch (`git push origin feature/NewAgent`)
-5. Open a Pull Request
+* **Change the Brain (`model`)**: defaults to `gemini or other models` for maximum reasoning capability. You can change this to other supported models if you prefer faster or cheaper inference.
+* **Register New Skills (`tools`)**: If you write a new Agent (e.g., a "Data Visualizer"), you must add it to the `tools` list here. Otherwise, the Director will not know this agent exists and cannot assign tasks to it.
 
-## 📄 License
+```yaml
+# Example: Registering the Prompt Engineer in config.yaml
+tools:
+  - name: "optimize_prompt"
+    skill_path: "../06_prompt_engineer"
+    description: "Triggered ONLY by tags ending in /"
 
-Distributed under the MIT License. See `LICENSE` for more information.
+```
 
 ---
 
-<p align="center">
-<i>Built for the pursuit of knowledge.</i>
-</p>
+## 🔧 Troubleshooting
 
-```
+If the system isn't behaving as expected, check these common issues:
+
+### 1. Tag Not Triggering?
+
+* **Symptom:** You typed `method: design an experiment`, but the system just chatted with you instead of running the specialized protocol.
+* **Cause:** Incorrect symbol usage.
+* **Fix:** You **MUST** use a **Forward Slash (`/`)** at the end of the tag.
+* ❌ `method: ...` (Wrong: used a colon)
+* ❌ `method ...` (Wrong: forgot the symbol)
+* ✅ `method/ ...` (Correct)
+
+
+
+### 2. Wrong Agent Selected?
+
+* **Symptom:** You wanted "Research Design," but the Director sent you to the "Theorist" (who gave you abstract concepts instead of concrete steps).
+* **Cause:** Your natural language request was too vague.
+* **Fix:** Add specific **academic keywords** to your request.
+* *Vague:* "Help me with this study."
+* *Clear:* "Please **design** an **experiment** and define the **measures**." (This triggers the Methodologist).
+
+🙌 Acknowledgments
+Special thanks to Gemini 3 Pro. Acting as both a co-pilot and an adversary, its advanced reasoning capabilities were instrumental in architectural design, code generation, and the refinement of these agent personas. This project is a testament to human-AI symbiosis.
 
 ```
