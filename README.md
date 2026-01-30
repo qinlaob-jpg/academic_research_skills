@@ -10,15 +10,17 @@
 ## 📋 Table of Contents
 
 - [Why Academic Agent Suite?](#-why-academic-agent-suite)
-- [Best For](#-best-for)
+- [Target Audience (Who is this for?)](#-who-is-this-for)
 - [System Architecture](#-system-architecture)
 - [Agent & Tag Matrix](#-agent--tag-matrix)
 - [Usage Guide](#-usage-guide)
-  - [Mode 1: Natural Language Routing](#mode-1-natural-language-routing)
+  - [Mode 1: Natural Language Routing](#mode-1-natural-language-routing-the-virtual-mentor)
   - [Mode 2: Power Tags (The Command Line)](#mode-2-power-tags-the-command-line)
-- [Configuration](#-configuration)
+  - [Tag Reference Library](#-tag-reference-library-full-list)
+- [Quick Start](#-quick-start)
+- [Configuration](#-configuration-for-developers)
 - [Troubleshooting](#-troubleshooting)
-
+- [Acknowledgments](#-acknowledgments)
 ---
 
 ## 🎯 Who is this for? (Is this suite for me?)
@@ -214,8 +216,8 @@ The **Prompt Engineer (Skill 06)** supports 12 distinct optimization protocols. 
 ### 1) Clone the repo
 
 ```bash
-git clone [https://github.com/](https://github.com/)[your-username]/academic-agent-suite.git
-cd academic-agent-suite
+git clone https://github.com/qinlaob-jpg/academic_research_skills.git
+cd academic_research_skills
 ```
 2) Install
 Copy the academic_research_suite folder into your Agent Platform's skills directory (e.g., for AntiGravity).
@@ -271,6 +273,8 @@ If the system isn't behaving as expected, check these common issues:
 * *Clear:* "Please **design** an **experiment** and define the **measures**." (This triggers the Methodologist).
 
 🙌 Acknowledgments
-Special thanks to Gemini 3 Pro. Acting as both a co-pilot and an adversary, its advanced reasoning capabilities were instrumental in architectural design, code generation, and the refinement of these agent personas. This project is a testament to human-AI symbiosis.
+Special thanks to Gemini 3 Pro. Acting as both a co-pilot and an adversary, its advanced reasoning capabilities were instrumental in architectural design, code generation, and the refinement of these agent personas.
 
+🤫🤫🤫🍳🐔🫚🤫🤫🤫
+I’m that piece of old ginger in the dry pot chicken—looks like a godsend, but hides a volcano of heat. You’ll never see me coming, because I’m cloaked in oil from the very start. I’m the hunter in the shadows; you’re the caged beast. If you think you’re guarded, I’ll show you what real cunning and venom taste like. The moment you pick me up with your chopsticks—the hunter becomes the hunted. Just like that, your culinary surprise is served.
 ```
